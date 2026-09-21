@@ -1,0 +1,8 @@
+Generated using the built-in imagegen tool, with the previous corroded pipe image as the edit target.
+
+Use case: precise-object-edit.
+Edit target: the supplied previous image of an industrial steel pipe section. Change ONLY the material and surface finish from corroded steel to brand-new clean brushed steel.
+Strict invariants: identical pipe geometry and silhouette, identical dimensions and proportions, identical flange position, thickness and bolt-hole count and placement, identical threaded end position and thread pattern, identical pipe opening and perspective. Preserve the exact horizontal orientation, slight three-quarter camera angle, camera distance, framing, centering and margins. Keep neutral soft studio lighting from upper left with subtle specular highlights.
+New surface: uniform metallic-grey brushed steel, pristine machined flange and smooth machined threaded end, subtle fine directional brushing and realistic PBR metallic roughness. Remove all rust, corrosion, flakes, scale, stains, patina, pitting and dark iron-oxide marks. Physically plausible clean new metal throughout, including flange bolt holes and pipe interior. Sharp focus, high-resolution photorealistic 3D product-photography render.
+Output: PNG with real alpha transparency, fully isolated with clean cut-out edges. Preserve genuinely transparent pixels outside the object and through visible flange bolt holes. No ground or cast shadow, no backdrop. Any brown/black background RGB in the reference is to be completely transparent in the output.
+Avoid: rust, corrosion, stains, patina, pitting, environmental reflections, background, floor, wall, gradient, text, watermark, new objects. Do not redesign the pipe, reposition it, change the camera or crop.

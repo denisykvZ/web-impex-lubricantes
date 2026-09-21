@@ -1,0 +1,10 @@
+Tool: built-in imagegen.
+Output: corroded-steel-pipe-transparent.png, 1774 x 887 pixels, PNG with verified alpha transparency.
+
+Final generation prompt:
+
+Use case: product-mockup.
+Photorealistic 3D render of a single industrial steel pipe section, horizontal, slight 3/4 angle, centered in frame, fully visible. Heavy corrosion: orange-brown rust patches, flaking scale, pitting, dark iron-oxide streaks, worn threaded ends and a rusted flange. Realistic PBR materials, fine surface roughness, macro-level detail.
+Neutral soft studio lighting from upper left, subtle specular highlights, no cast shadow on the ground. Fully isolated object on a transparent background (alpha channel), clean cut-out edges, PNG with transparency. Sharp focus, high resolution, product-photography style.
+Output must have actual alpha transparency outside the pipe and through any flange holes where the background is visible. No simulated transparency checkerboard.
+Negative: background, floor, wall, gradient, white backdrop, text, watermark, people, reflections of environment.

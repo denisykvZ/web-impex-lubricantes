@@ -1,0 +1,13 @@
+Tool: built-in imagegen.
+Reference: corroded-steel-pipe-transparent.png.
+Output: clean-steel-pipe-transparent.png, 1774 x 887 pixels, PNG with verified alpha transparency.
+
+Material edit prompt:
+Use case: precise-object-edit.
+Edit the supplied industrial pipe image. Change ONLY the surface material from rusty corroded steel to brand-new clean brushed steel: uniform metallic grey, no rust, no stains, no patina, no pitting, no flakes or scale. Both threaded ends are clean smooth machined metal and the flange is clean machined steel. Realistic PBR metal with fine subtle brushed roughness and subtle specular highlights, sharp focus and macro-level detail.
+Preserve exactly the previous image's pipe geometry and silhouette, horizontal orientation, slight 3/4 camera angle, framing, object position, proportions, left open threaded end, right flange, right threaded end extending beyond the flange, flange thickness and bolt-hole positions, and neutral soft studio lighting from upper left. Do not move, reshape, crop or redesign the object.
+Preserve the transparent background and produce an actual RGBA PNG with alpha transparency outside the pipe and through visible flange holes, clean cut-out edges. No cast shadow or ground. Same image dimensions and composition as input.
+Negative: rust, corrosion, stains, patina, pitting, background, floor, wall, gradient, white backdrop, checkerboard pattern, text, watermark, people, environmental reflections.
+
+Final background extraction prompt:
+Background removal / transparent cutout. Remove the background of this image and make it transparent. Retain the single foreground steel pipe completely intact and unchanged, with clean smooth edges. Deliver a transparent PNG. Remove every part of the gray checkerboard from the entire exterior and from visible openings through the flange. Preserve all of the foreground product's pixels, clean brushed steel appearance, shape, details, camera, framing, lighting and resolution. Actual alpha transparency; no checkerboard background.

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="1000" height="1000" role="img" aria-label="IMPEX Lubricantes">
+  <title>IMPEX Lubricantes</title>
+  <circle cx="500" cy="500" r="500" fill="#F2B705"/>
+  <g fill="none" stroke="#08195A" stroke-width="66" stroke-linecap="butt">
+  <path d="M 891.21 333.94 A 425 425 0 0 0 108.79 333.94"/>
+  <path d="M 108.79 666.06 A 425 425 0 0 0 891.21 666.06"/>
+  </g>
+  <path fill="#08195A" d="M 500 262 C 543.75 352.04 584.59 386.34 645.85 476.38 A 176.4 176.4 0 1 1 354.15 476.38 C 415.41 386.34 456.25 352.04 500 262 Z"/>
+</svg>
