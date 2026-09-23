@@ -16,7 +16,7 @@ function paint(){
   ba.style.setProperty('--split',cur.toFixed(2)+'%');
   handle.setAttribute('aria-valuenow',Math.round(cur));
   handle.setAttribute('aria-valuetext',Math.round(cur)+'% de superficie sin protección visible');
-  const mr=media.getBoundingClientRect(),x=mr.left+mr.width*cur/100,hy=mr.top+mr.height*.66;
+  const mr=media.getBoundingClientRect(),hr=handle.getBoundingClientRect(),x=mr.left+mr.width*cur/100,hy=hr.top+hr.height/2;
   let overCopy=false;
   [lead,cta].forEach(el=>{const r=el.getBoundingClientRect();if(x<r.right+40&&hy+44>r.top&&hy-44<r.bottom)overCopy=true});
   chipBefore.style.opacity=cur<12?'0':'1';
@@ -66,17 +66,34 @@ addEventListener('scroll',()=>{if(!headerFrame)headerFrame=requestAnimationFrame
 addEventListener('resize',updateHeaderTone);
 updateHeaderTone();
 let menuOpen=false;
+const mobileNavigation=matchMedia('(max-width:1023px)');
+let lockedScrollY=null;
+function setScrollLocked(locked){
+  if(locked&&lockedScrollY===null){
+    lockedScrollY=scrollY;
+    document.body.style.position='fixed';
+    document.body.style.top=-lockedScrollY+'px';
+    document.body.style.width='100%';
+    document.body.style.overflow='hidden';
+  }else if(!locked&&lockedScrollY!==null){
+    const top=lockedScrollY;lockedScrollY=null;
+    ['position','top','width','overflow'].forEach(property=>document.body.style.removeProperty(property));
+    window.scrollTo({top,behavior:'instant'});
+  }
+}
+function setBackgroundInert(inert){
+  $('main').inert=inert;
+  $('.footer').inert=inert;
+}
 function setMenu(open,returnFocus=false){
-  menuOpen=open&&innerWidth<=899;
+  menuOpen=open&&mobileNavigation.matches;
   (menuOpen?panel:navSlot).append(nav);
   panel.classList.toggle('open',menuOpen);
   burger.setAttribute('aria-expanded',String(menuOpen));
   burger.setAttribute('aria-label',menuOpen?'Cerrar menú':'Abrir menú');
-  nav.style.display=menuOpen?'flex':innerWidth<=899?'none':'flex';
-  nav.style.flexDirection=menuOpen?'column':'';
-  nav.style.background=menuOpen?'transparent':'';
-  nav.style.gap=menuOpen?'4px':'';
-  document.body.style.overflow=menuOpen?'hidden':'';
+  setScrollLocked(menuOpen);
+  setBackgroundInert(menuOpen);
+  if(menuOpen)requestAnimationFrame(()=>nav.querySelector('a').focus({preventScroll:true}));
   if(returnFocus)burger.focus();
 }
 burger.addEventListener('click',()=>setMenu(!menuOpen));
@@ -99,14 +116,25 @@ document.addEventListener('click',e=>{
   const section=document.getElementById(link.hash.slice(1));
   if(!section)return;
   e.preventDefault();
-  if(menuOpen)setMenu(false);
+  if(menuOpen){
+    setMenu(false);
+    section.setAttribute('tabindex','-1');
+    section.focus({preventScroll:true});
+  }
   const top=Math.max(0,section.getBoundingClientRect().top+scrollY-(section.id==='home'?0:header.offsetHeight+16));
   if(location.hash!==link.hash)history.pushState(null,'',link.hash);
   markSection(section.id);
   window.scrollTo({top,behavior:reduce?'instant':'smooth'});
 });
 updateActiveSection();
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menuOpen)setMenu(false,true)});
+document.addEventListener('keydown',e=>{
+  if(!menuOpen)return;
+  if(e.key==='Escape')setMenu(false,true);
+  if(e.key==='Tab'){
+    const items=[...navLinks,burger],i=items.indexOf(document.activeElement);
+    e.preventDefault();items[(i+(e.shiftKey?-1:1)+items.length)%items.length].focus();
+  }
+});
 document.addEventListener('pointerdown',e=>{if(menuOpen&&!panel.contains(e.target)&&!burger.contains(e.target))setMenu(false)});
 
 const rail=$('#team-rail'),wordmark=$('.wordmark');
@@ -118,27 +146,7 @@ function fitWordmark(){
   if(textWidth>box)wordmark.style.fontSize=(parseFloat(getComputedStyle(wordmark).fontSize)*box/textWidth)+'px';
 }
 function responsive(){
-  const w=innerWidth,t3=w<=1023,t4=w<=899,t5=w<=599;
-  $('.about-grid').style.gridTemplateColumns=t3?'1fr':'1fr 1fr';
-  $('.feature-grid').style.gridTemplateColumns=t3?'1fr':'1fr 1fr';
-  if($('.contact-grid')) $('.contact-grid').style.gridTemplateColumns=t3?'1fr':'1fr 1.15fr';
-  else if($('.booking-card')) $('.booking-card').style.gridTemplateColumns=t3?'1fr':'1fr 1.1fr';
-  $('.treatment-tiles').style.gridTemplateColumns=t5?'1fr':t3?'1fr 1fr':'repeat(3,1fr)';
-  const cols=t4?2:w<=1279?3:4;
-  rail.style.gridAutoColumns='calc((100% - '+(cols-1)+' * var(--gap)) / '+cols+')';
-  if(!t4&&menuOpen)setMenu(false);
-  nav.style.display=menuOpen?'flex':t4?'none':'flex';
-  burger.style.display=t4?'grid':'none';
-  $('#home').style.padding=t5?'104px var(--pad) 22px':t4?'112px var(--pad) 34px':'';
-  $('#home').style.gap=t5?'18px':'';
-  $('.hero-stats').style.flexDirection=t4?'column':'';
-  $('.hero-stats').style.alignItems=t4?'stretch':'';
-  $('.hero-stats').style.gap=t4?'10px':'';
-  $$('.stat-pill').forEach(el=>el.style.maxWidth=t4?'none':'');
-  $('.footer-columns').style.gridTemplateColumns=t4?'1fr 1fr':'repeat(4,1fr)';
-  handle.style.width=handle.style.height=t5?'52px':'60px';
-  handle.style.margin=t5?'-26px 0 0 -26px':'-30px 0 0 -30px';
-  $$('.ba-chip').forEach(el=>el.style.fontSize=t5?'10px':'');
+  if(!mobileNavigation.matches&&menuOpen)setMenu(false);
   fitWordmark();paint();
 }
 responsive();
@@ -155,7 +163,7 @@ function railGo(left,instant=false){railTarget=left;rail.scrollTo({left,behavior
 function railScroll(direction){const stops=railStops(),index=nearestStop(stops,railTarget??rail.scrollLeft);railGo(stops[Math.max(0,Math.min(stops.length-1,index+direction))]);railAutoplay(true)}
 prev.addEventListener('click',()=>railScroll(-1));next.addEventListener('click',()=>railScroll(1));
 rail.addEventListener('keydown',e=>{if(e.target===rail&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){e.preventDefault();railScroll(e.key==='ArrowLeft'?-1:1)}});
-function railCanPlay(){return !reduce&&!document.hidden&&railVisible&&!railHovered&&!railDragging&&!railSection.contains(document.activeElement)}
+function railCanPlay(){return !reduce&&!matchMedia('(pointer:coarse)').matches&&!document.hidden&&railVisible&&!railHovered&&!railDragging&&!railSection.contains(document.activeElement)}
 function railAdvance(){if(!railCanPlay())return;const stops=railStops(),index=nearestStop(stops,rail.scrollLeft);railGo(index===stops.length-1?0:stops[index+1],index===stops.length-1)}
 function railAutoplay(on){clearTimeout(railTimer);railTimer=null;if(on&&railCanPlay())railTimer=setTimeout(()=>{railAdvance();railAutoplay(true)},5000)}
 railSection.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){railHovered=true;railAutoplay(false)}});
@@ -295,20 +303,32 @@ if (btnAtencionTecnica && contactFormPanel) {
 // Gestor del visor interactivo de Ficha Técnica
 const modalFicha = $('#modal-ficha');
 if (modalFicha) {
-  const openButtons = $('[data-action="open-ficha"]');
+  const openButtons = $$('[data-action="open-ficha"]');
   const closeBtn = $('#btn-close-modal');
+  let fichaTrigger=null;
 
   function openFichaModal(e) {
     if (e) e.preventDefault();
+    fichaTrigger=e?.currentTarget||document.activeElement;
+    if(menuOpen)setMenu(false);
     modalFicha.classList.add('open');
     modalFicha.setAttribute('aria-hidden', 'false');
-    document.body.style.overflow = 'hidden';
+    modalFicha.scrollTop=0;
+    setScrollLocked(true);
+    setBackgroundInert(true);
+    header.inert=true;
+    panel.inert=true;
+    closeBtn.focus({preventScroll:true});
   }
 
   function closeFichaModal() {
     modalFicha.classList.remove('open');
     modalFicha.setAttribute('aria-hidden', 'true');
-    document.body.style.overflow = '';
+    setScrollLocked(false);
+    setBackgroundInert(false);
+    header.inert=false;
+    panel.inert=false;
+    fichaTrigger?.focus({preventScroll:true});
   }
 
   openButtons.forEach(btn => btn.addEventListener('click', openFichaModal));
@@ -319,6 +339,13 @@ if (modalFicha) {
   });
 
   document.addEventListener('keydown', e => {
+    if(!modalFicha.classList.contains('open'))return;
+    if(e.key==='Tab'){
+      const items=Array.from(modalFicha.querySelectorAll('a[href],button,[tabindex="0"]'));
+      const first=items[0],last=items.at(-1);
+      if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}
+      else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
+    }
     if (e.key === 'Escape' && modalFicha.classList.contains('open')) {
       closeFichaModal();
     }
