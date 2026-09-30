@@ -1,21 +1,22 @@
-﻿/* Estilos para la Ficha Técnica de WD-PRO-4 */
+/* Estilos para la Ficha Técnica de WD-PRO-4 */
 :root {
-  --ft-navy: #08195A;
-  --ft-navy-dark: #040940;
-  --ft-accent: #E58A1F;
-  --ft-accent-gold: #F2B705;
-  --ft-ink: #1E293B;
+  --ft-navy: #23272E;
+  --ft-navy-dark: #1A1D23;
+  --ft-accent: #E8641C;
+  --ft-accent-gold: #E8641C;
+  --ft-accent-hover: #FA6E20;
+  --ft-ink: #23272E;
   --ft-muted: #64748B;
-  --ft-border: #E2E8F0;
-  --ft-bg-alt: #F8FAFC;
-  --ft-tag-bg: #FEF3C7;
-  --ft-tag-text: #B45309;
+  --ft-border: #E4E7ED;
+  --ft-bg-alt: #F4F1EC;
+  --ft-tag-bg: rgba(232, 100, 28, 0.12);
+  --ft-tag-text: #C95212;
 }
 
 .ft-page-body {
   margin: 0;
   padding: 0;
-  background: #ECEFF3;
+  background: #EDEAE5;
   color: var(--ft-ink);
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   line-height: 1.5;
@@ -27,7 +28,7 @@
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgba(8, 25, 90, 0.95);
+  background: rgba(35, 39, 46, 0.96);
   backdrop-filter: blur(10px);
   color: #fff;
   padding: 12px 24px;
@@ -72,11 +73,11 @@
 }
 
 .ft-btn-primary {
-  background: var(--ft-accent-gold);
-  color: var(--ft-navy);
+  background: var(--ft-accent);
+  color: #FFFFFF;
 }
 .ft-btn-primary:hover {
-  background: #FFD04A;
+  background: var(--ft-accent-hover);
   transform: translateY(-1px);
 }
 
@@ -453,7 +454,7 @@
   position: fixed;
   inset: 0;
   z-index: 9999;
-  background: rgba(4, 9, 64, 0.78);
+  background: rgba(26, 29, 35, 0.85);
   backdrop-filter: blur(8px);
   padding: 20px;
   overflow-y: auto;
@@ -483,11 +484,11 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background: #08195A;
+  background: #23272E;
   color: #fff;
   padding: 12px 20px;
   border-radius: 8px 8px 0 0;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
 }
 
 .ft-modal-close-btn {
@@ -505,11 +506,11 @@
 }
 
 .ft-modal-close-btn:hover {
-  background: rgba(255,255,255,0.3);
+  background: var(--ft-accent);
 }
 
 .ft-modal-content {
-  background: #ECEFF3;
+  background: #EDEAE5;
   padding: 24px 16px;
   border-radius: 0 0 8px 8px;
   display: flex;
@@ -554,7 +555,7 @@
   .ft-table th {
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
-    background-color: #08195A !important;
+    background-color: #23272E !important;
     color: #fff !important;
   }
 

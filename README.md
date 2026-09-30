@@ -1,4 +1,4 @@
-﻿# Impex Lubricantes · Web Corporativa
+# Impex Lubricantes · Web Corporativa
 
 Sitio web corporativo oficial de **Impex Lubricantes S.L.** para la presentación y distribución de **WD-PRO-4 Corrosion Protective**, solución anticorrosiva para maquinaria, herramientas y componentes metálicos.
 
@@ -28,7 +28,7 @@ Sitio web corporativo oficial de **Impex Lubricantes S.L.** para la presentació
 │       ├── sectors/              # Imágenes de los 8 sectores industriales (01 a 08)
 │       ├── tuberia-normal.png    # Pieza tratada con WD-PRO-4 (comparador)
 │       ├── tuberia-oxidada.png   # Pieza oxidada sin protección (comparador)
-│       └── camion-impex.png      # Fotografía corporativa
+│       └── almacen-impex.jpg     # Fotografía corporativa e instalaciones logísticas
 ├── tools/
 │   ├── preview.cjs               # Servidor de previsualización local (Node.js)
 │   ├── package-pipe-mask.cjs     # Generador de la máscara de tubería en base64
