@@ -28,7 +28,7 @@ body{--header-height:88px}
   .header-inner{grid-template-columns:minmax(0,1fr) auto}
   .nav-slot{display:none}
   .burger{display:grid;flex-shrink:0}
-  .header{background:rgba(35,39,46,.96)}
+  .header{background:rgba(8,25,90,.94)}
   .about-grid,.feature-grid,.contact-grid{grid-template-columns:minmax(0,1fr)}
   .treatment-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
   .footer-top{grid-template-columns:1fr}
@@ -41,7 +41,7 @@ body{--header-height:88px}
   .hero-cta{margin-top:20px}
   #ba{position:relative;inset:auto;height:clamp(260px,52vw,420px);margin:0 calc(-1 * var(--pad));z-index:0;--split:50%}
   .ba-layer img{width:min(110%,840px);top:52%}
-  .ba-scrim{background:linear-gradient(0deg,rgba(26,29,35,.55),transparent 35%)}
+  .ba-scrim{background:linear-gradient(0deg,rgba(8,25,90,.35),transparent 35%)}
   .ba-handle{top:52%;left:clamp(26px,var(--split),calc(100% - 26px));width:52px;height:52px;margin:-26px 0 0 -26px;padding:0 13px}
   .ba-chip{top:12px;font-size:10px;padding:9px 12px}
   .chip-before{left:var(--pad);right:auto}
@@ -132,7 +132,7 @@ body{--header-height:88px}
 .ft-page-body *,.ft-modal-overlay *{box-sizing:border-box}
 .ft-header-brand>div,.ft-topbar-brand,.ft-modal-header-actions>div{min-width:0}
 .ft-table-wrapper{overflow-x:auto;overscroll-behavior-x:contain}
-.ft-table-wrapper:focus-visible{outline:3px solid var(--ft-accent);outline-offset:3px}
+.ft-table-wrapper:focus-visible{outline:3px solid var(--ft-accent-gold);outline-offset:3px}
 .ft-table-hint{display:none}
 .ft-modal-header-actions{position:sticky;top:0;z-index:2;gap:16px}
 .ft-modal-close-btn{width:44px;height:44px;flex-shrink:0}
