@@ -236,11 +236,13 @@ if (bookingForm) {
       return;
     }
     
+    const submitButton=$('#btn-submit-contact');
+    submitButton.disabled=true;
     formStatus.style.color = 'var(--accent)';
-    formStatus.innerHTML = 'Procesando envío a <strong>info@impexlubricantes.es</strong>...';
+    formStatus.textContent = 'Enviando tu consulta...';
     
     const formData = new FormData(bookingForm);
-    formData.append('_subject', `Consulta Web IMPEX · ${name} (${company || 'Contacto Web'})`);
+    formData.set('_subject', `Consulta Web IMPEX · ${name} (${company || 'Contacto Web'})`);
     
     try {
       const resp = await fetch('https://formsubmit.co/ajax/info@impexlubricantes.es', {
@@ -248,22 +250,19 @@ if (bookingForm) {
         headers: { 'Accept': 'application/json' },
         body: formData
       });
-      
       const data = await resp.json();
+      if (!resp.ok || String(data.success) !== 'true') throw new Error(data.message || 'Envío rechazado');
 
-      if (data.success === "true" || data.success === true) {
-        formStatus.style.color = '#64FFDA';
-        formStatus.innerHTML = '✓ ¡Mensaje enviado con éxito! Nos pondremos en contacto contigo a la mayor brevedad.';
-        bookingForm.reset();
-      } else {
-        formStatus.style.color = '#64FFDA';
-        formStatus.innerHTML = '✓ Tu consulta ha sido registrada correctamente. Nos pondremos en contacto contigo a la mayor brevedad.';
-        bookingForm.reset();
-      }
-    } catch (err) {
       formStatus.style.color = '#64FFDA';
-      formStatus.innerHTML = '✓ Tu consulta ha sido registrada correctamente. Nos pondremos en contacto contigo a la mayor brevedad.';
+      formStatus.textContent = '✓ ¡Mensaje enviado con éxito! Nos pondremos en contacto contigo a la mayor brevedad.';
       bookingForm.reset();
+    } catch (err) {
+      // El texto del usuario se conserva para que pueda reintentarlo
+      console.error('Error al enviar el formulario:', err);
+      formStatus.style.color = '#FF8A80';
+      formStatus.innerHTML = 'No se ha podido enviar tu consulta. Inténtalo de nuevo, escribe a <a href="mailto:info@impexlubricantes.es" style="color:inherit;text-decoration:underline">info@impexlubricantes.es</a> o llama al <a href="tel:+34643355127" style="color:inherit;text-decoration:underline">643 35 51 27</a>.';
+    } finally {
+      submitButton.disabled=false;
     }
   });
 }
@@ -285,7 +284,7 @@ if (btnAtencionTecnica && contactFormPanel) {
     // Enfocar y preparar el campo de consulta técnica
     if (messageField) {
       if (!messageField.value.trim()) {
-        messageField.value = 'Hola, deseo solicitar atención técnica sobre el protector WD-PRO-4 (aplicación, muestras o ficha técnica): ';
+        messageField.value = 'Hola, deseo solicitar atención técnica sobre un producto (aplicación, muestras o ficha técnica): ';
       }
       messageField.focus();
       const textLen = messageField.value.length;
@@ -296,6 +295,82 @@ if (btnAtencionTecnica && contactFormPanel) {
       contactFormPanel.classList.remove('highlight-yellow');
     }, 2400);
   });
+}
+
+// Consulta por producto: deja escrito el producto sin pisar un mensaje del usuario
+const productos={'wd-pro-4':'WD-PRO-4','aceites-base':'aceites base SN-180 / SN-350','azufre':'azufre técnico granulado'};
+const asuntos={
+  'presupuesto':p=>'Hola, deseo un presupuesto de '+p+'. Cantidad y destino: ',
+  'muestra':p=>'Hola, deseo solicitar una muestra de '+p+'. Uso previsto: ',
+  'hoja-seguridad':p=>'Hola, deseo recibir la hoja de seguridad de '+p+'. ',
+  'distribuidores':p=>'Hola, me interesa distribuir '+p+'. Zona y tipo de empresa: ',
+  'asesoramiento':p=>'Hola, necesito asesoramiento técnico sobre '+p+': '
+};
+let consultaEscrita='';
+function prepararConsulta(producto,asunto='presupuesto'){
+  if(!messageField||!Object.hasOwn(productos,producto)||!Object.hasOwn(asuntos,asunto))return;
+  const actual=messageField.value.trim();
+  if(actual&&actual!==consultaEscrita.trim())return;
+  consultaEscrita=messageField.value=asuntos[asunto](productos[producto]);
+}
+$$('[data-consulta]').forEach(link=>link.addEventListener('click',()=>prepararConsulta(link.dataset.consulta,link.dataset.asunto)));
+prepararConsulta(new URLSearchParams(location.search).get('consulta'));
+
+// Carrusel de productos: pestañas, flechas y deslizamiento táctil
+const track=$('#product-track');
+if(track){
+  const slides=Array.from(track.children),tabs=$$('.product-tab'),prevProduct=$('.product-prev'),nextProduct=$('.product-next');
+  let currentSlide=0,slideSettle=null;
+  const slideLeft=i=>slides[i].offsetLeft-slides[0].offsetLeft;
+  function markSlide(i){
+    currentSlide=i;
+    tabs.forEach((tab,n)=>tab.setAttribute('aria-pressed',String(n===i)));
+    slides.forEach((slide,n)=>{slide.inert=n!==i});
+    prevProduct.disabled=i===0;nextProduct.disabled=i===slides.length-1;
+  }
+  function goSlide(i,instant=false){
+    i=Math.max(0,Math.min(slides.length-1,i));
+    markSlide(i);
+    track.scrollTo({left:slideLeft(i),behavior:instant||reduce?'instant':'smooth'});
+  }
+  $$('[data-slide]').forEach(el=>el.addEventListener('click',()=>{setRotation(false);goSlide(slides.findIndex(s=>s.id==='detalle-'+el.dataset.slide),!el.matches('.product-tab'))}));
+  prevProduct.addEventListener('click',()=>{setRotation(false);goSlide(currentSlide-1)});
+  nextProduct.addEventListener('click',()=>{setRotation(false);goSlide(currentSlide+1)});
+  track.addEventListener('scroll',()=>{
+    clearTimeout(slideSettle);
+    slideSettle=setTimeout(()=>{
+      const i=slides.reduce((best,_,n)=>Math.abs(slideLeft(n)-track.scrollLeft)<Math.abs(slideLeft(best)-track.scrollLeft)?n:best,0);
+      if(i!==currentSlide){setRotation(false);markSlide(i)}
+    },120);
+  },{passive:true});
+  // Rotación automática: espera si se está leyendo y se detiene cuando el usuario elige producto
+  const ROTATION_MS=8000,toggleRotation=$('.product-toggle'),detail=$('#treatments');
+  let rotating=!motion.matches,rotationTimer=null,detailVisible=false,detailHovered=false;
+  function canRotate(){
+    return rotating&&detailVisible&&!detailHovered&&!document.hidden&&!$('main').inert&&!track.querySelector(':focus-visible');
+  }
+  function queueRotation(){
+    clearTimeout(rotationTimer);
+    if(rotating&&detailVisible)rotationTimer=setTimeout(()=>{
+      if(canRotate())goSlide((currentSlide+1)%slides.length);
+      queueRotation();
+    },ROTATION_MS);
+  }
+  function setRotation(on){
+    rotating=on;
+    toggleRotation.classList.toggle('paused',!on);
+    toggleRotation.setAttribute('aria-label',on?'Pausar rotación automática':'Activar rotación automática');
+    queueRotation();
+  }
+  toggleRotation.addEventListener('click',()=>setRotation(!rotating));
+  track.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')detailHovered=true});
+  track.addEventListener('pointerleave',()=>{detailHovered=false;queueRotation()});
+  document.addEventListener('visibilitychange',queueRotation);
+  new IntersectionObserver(entries=>{detailVisible=entries.at(-1).isIntersecting;queueRotation()},{rootMargin:'-35% 0px -35% 0px'}).observe(detail);
+  setRotation(rotating);
+  let trackWidth=track.clientWidth;
+  new ResizeObserver(()=>{if(track.clientWidth!==trackWidth){trackWidth=track.clientWidth;goSlide(currentSlide,true)}}).observe(track);
+  markSlide(0);
 }
 
 // Gestor del visor interactivo de Ficha Técnica

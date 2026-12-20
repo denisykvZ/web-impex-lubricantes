@@ -1,6 +1,6 @@
 # Impex Lubricantes · Web Corporativa
 
-Sitio web corporativo oficial de **Impex Lubricantes S.L.** para la presentación y distribución de **WD-PRO-4 Corrosion Protective**, solución anticorrosiva para maquinaria, herramientas y componentes metálicos.
+Sitio web corporativo oficial de **Impex Lubricantes S.L.** para la presentación y distribución de **WD-PRO-4 Corrosion Protective** (anticorrosivo), **aceites base SN-180 y SN-350** y **azufre técnico granulado**.
 
 ---
 
@@ -9,6 +9,8 @@ Sitio web corporativo oficial de **Impex Lubricantes S.L.** para la presentació
 ```text
 ├── index.html                    # Página principal corporativa con visor de ficha técnica integrado
 ├── ficha-tecnica.html            # Ficha técnica oficial (imprimible y adaptable a PDF)
+├── ficha-aceites-base.html       # Ficha técnica de los aceites base SN-180 y SN-350
+├── ficha-azufre.html             # Ficha técnica del azufre técnico granulado
 ├── README.md                     # Documentación y guía de uso
 ├── assets/
 │   ├── css/
@@ -26,14 +28,15 @@ Sitio web corporativo oficial de **Impex Lubricantes S.L.** para la presentació
 │       │   ├── impex-logo-principal.svg
 │       │   └── impex-logotipo.svg
 │       ├── sectors/              # Imágenes de los 8 sectores industriales (01 a 08)
-│       ├── tuberia-normal.png    # Pieza tratada con WD-PRO-4 (comparador)
-│       ├── tuberia-oxidada.png   # Pieza oxidada sin protección (comparador)
-│       └── almacen-impex.jpg     # Fotografía corporativa e instalaciones logísticas
+│       ├── tuberia-normal.webp   # Pieza tratada con WD-PRO-4 (comparador)
+│       ├── tuberia-oxidada.webp  # Pieza oxidada sin protección (comparador)
+│       └── almacen-impex.webp    # Fotografía corporativa e instalaciones logísticas
 ├── tools/
 │   ├── preview.cjs               # Servidor de previsualización local (Node.js)
 │   ├── package-pipe-mask.cjs     # Generador de la máscara de tubería en base64
 │   └── verify-assets.cjs         # Script de verificación de integridad de recursos
 └── sources/                      # Recursos de diseño y prompts de generación
+    ├── originals/                # Imágenes originales en alta calidad (la web usa las versiones WebP)
     ├── prompts/                  # Prompts de generación de imágenes
     └── work/                     # Recortes y pruebas de procesado de imagen
 ```
@@ -65,6 +68,7 @@ Haz doble clic sobre `index.html` o `ficha-tecnica.html` en el explorador de arc
   - Botón directo de **Imprimir / Guardar en PDF** con estilos `@media print` optimizados para 2 páginas A4 exactas.
 - **Comparador Antes/Después**: Slider interactivo con soporte táctil, ratón y flechas del teclado.
 - **Cabecera Dinámica**: Ajuste automático del contraste y cambio de logotipo según el color de fondo en el scroll.
+- **Carrusel de Productos**: WD-PRO-4, aceites base y azufre con el mismo formato; rota cada 8 segundos (`ROTATION_MS` en `main.js`), con botón de pausa, pestañas, flechas y deslizamiento táctil.
 - **Carrusel de Sectores**: 8 sectores industriales con desplazamiento suave por pasos y autoplay.
 - **Menú Responsive**: Navegación adaptada a pantallas grandes, tablets y móviles con menú desplegable.
 - **Formulario de Contacto**: Validación de campos en tiempo real.

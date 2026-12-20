@@ -8,8 +8,8 @@ body{--header-height:88px}
 .menu-panel .nav-pills a:not(.active):hover{background:transparent;color:#fff;font-weight:700}
 .menu-panel .nav-pills a.active,.menu-panel .nav-pills a.active:hover{background:var(--accent);color:var(--blue-deep);font-weight:700}
 .hero-title .mask{min-width:0}
-.about-grid>*,.feature-grid>*,.contact-grid>*,.contact-form-header>div,.footer-top>*,.footer-columns>div{min-width:0}
-.footer-address,.contact-info-card p,.form-status{overflow-wrap:anywhere}
+.about-grid>*,.feature-grid>*,.contact-grid>*,.footer-top>*,.footer-columns>div{min-width:0}
+.footer-address,.form-status{overflow-wrap:anywhere}
 .linkedin{width:44px;height:44px}
 .footer-columns a{display:inline-flex;align-items:center;min-height:44px;line-height:1.5}
 .footer-columns ul{gap:4px}
@@ -19,8 +19,6 @@ body{--header-height:88px}
 .contact-custom-form{margin-top:0}
 .contact-field{min-width:0;font-size:16px}
 .contact-form-panel{scroll-margin-top:110px;min-width:0}
-.contact-info-card{min-width:0}
-.contact-submit-btn:hover{--button-text:var(--blue-deep)}
 @media(min-width:1024px){.nav-slot{display:block}.nav-pills{display:flex}.burger{display:none}}
 @media(max-width:1279px){#team-rail{grid-auto-columns:calc((100% - 2 * var(--gap))/3)}}
 @media(max-width:1023px){
@@ -70,7 +68,7 @@ body{--header-height:88px}
   .hero-stats{flex-direction:column;gap:10px}
   .stat-pill{padding:16px 18px;border-radius:20px}
   .stat-number{font-size:32px;min-width:42px}
-  .shell{padding-block:56px}
+  .shell{padding-block:36px}
   .section-title{line-height:1.06;overflow-wrap:break-word}
   .section-lead{font-size:16px;line-height:1.65}
   .about-grid,.feature-grid{margin-top:24px}
@@ -97,25 +95,15 @@ body{--header-height:88px}
   .team-card h3{font-size:22px;line-height:1.15;margin-top:18px}
   .team-role{font-size:14px;line-height:1.55;margin-bottom:16px}
   .linkedin{margin-top:auto}
-  .contact-section-container.booking-card{padding:16px 12px!important}
+  .contact-section-container.booking-card{padding:28px 16px 16px!important}
+  .contact-row{gap:12px}
+  .contact-row-text strong{font-size:15px}
+  .contact-row-action{font-size:0}
+  .contact-row-action span{font-size:18px}
   .contact-grid{gap:20px}
-  .contact-cards-2x2{gap:12px}
-  .contact-info-card{display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 14px;justify-items:start;text-align:left;align-content:center;padding:18px 16px}
-  .contact-icon-wrapper{grid-column:1;grid-row:1/4;align-self:center;width:44px;height:44px;margin:0;border-radius:12px}
-  .contact-icon-wrapper svg{width:26px;height:26px}
-  .contact-info-card h3,.contact-info-card p,.contact-info-card .card-btn-action{grid-column:2;margin:0}
-  .contact-info-card h3{font-size:12px}
-  .contact-info-card p{font-size:13px;max-width:100%}
-  .contact-info-card .card-btn-action{margin-top:6px;padding:7px 10px;font-size:10px}
   .contact-form-panel{padding:22px 16px}
-  .contact-form-header{align-items:flex-start;gap:10px}
-  .contact-form-logo{width:36px;height:36px}
-  .contact-form-title{font-size:26px;line-height:1.12}
-  .contact-form-subtitle{font-size:12px;line-height:1.5}
-  .contact-field{padding-inline:14px}
   textarea.contact-field{min-height:150px;padding:14px;line-height:1.6}
-  .contact-form-panel .form-note{line-height:1.6;color:rgba(255,255,255,.75)}
-  #results{padding-bottom:48px}
+  #results{padding-bottom:36px}
   .marquee-bar{height:60px}
   .marquee-track>span{font-size:20px;line-height:60px}
   .footer-columns{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 16px}
@@ -126,7 +114,7 @@ body{--header-height:88px}
   .footer-bottom{padding-bottom:max(24px,env(safe-area-inset-bottom,0px))}
 }
 @media(hover:none){
-  .button:hover,.contact-info-card:hover,.ba-handle:hover{transform:none}
+  .button:hover,.ba-handle:hover{transform:none}
 }
 /* The same document remains readable in its standalone page and in the modal. */
 .ft-page-body *,.ft-modal-overlay *{box-sizing:border-box}
